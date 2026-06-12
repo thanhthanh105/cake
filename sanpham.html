@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản Phẩm - SINDY BAKERY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-grid">
+            <div class="logo">
+                <h1><a href="index.html" style="text-decoration:none; color:inherit;">SINDY BAKERY</a></h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Tìm kiếm bánh ngon...">
+                <button onclick="executeSearch()">Tìm kiếm</button>
+            </div>
+            <div class="user-actions">
+                <a href="#" onclick="openLogin(event)">Đăng nhập</a> | 
+                <a href="#" id="cart-total" onclick="viewCart(event)">Giỏ hàng (0)</a>
+            </div>
+        </div>
+    </header>
+
+    <div id="loginModal" class="login-modal">
+        <div class="login-box">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <h2>Đăng Nhập</h2>
+            <input type="text" placeholder="Tên đăng nhập hoặc Email">
+            <input type="password" placeholder="Mật khẩu">
+            <button onclick="submitLogin()">Đăng nhập ngay</button>
+        </div>
+    </div>
+
+    <nav>
+        <ul class="container">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="sanpham.html" class="active">Sản phẩm</a></li>
+            <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+    <main class="container product-page-container">
+        
+        <aside class="filter-sidebar">
+            <div class="filter-group">
+                <h3>Danh mục bánh</h3>
+                <ul class="filter-menu">
+                    <li><a href="#" class="filter-category active" data-category="all">Tất cả sản phẩm</a></li>
+                    <li><a href="#" class="filter-category" data-category="banh-kem">Bánh kem sinh nhật</a></li>
+                    <li><a href="#" class="filter-category" data-category="banh-mi">Bánh mì & Sừng bò</a></li>
+                    <li><a href="#" class="filter-category" data-category="cupcake">Bánh ngọt & Cupcake</a></li>
+                    <li><a href="#" class="filter-category" data-category="trang-mieng">Bánh quy & Tráng miệng</a></li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h3>Khoảng giá</h3>
+                <div class="filter-price-options">
+                    <label class="price-radio"><input type="radio" name="price-filter" value="all" checked> Tất cả mức giá</label>
+                    <label class="price-radio"><input type="radio" name="price-filter" value="under-50"> Dưới 50.000đ</label>
+                    <label class="price-radio"><input type="radio" name="price-filter" value="50-200"> 50.000đ - 200.000đ</label>
+                    <label class="price-radio"><input type="radio" name="price-filter" value="over-200"> Trên 200.000đ</label>
+                </div>
+            </div>
+        </aside>
+
+        <section class="product-content-area">
+            <h2 class="main-title">Danh Mục Bánh Ngon Sindy</h2>
+            
+            <div class="products-slider-wrapper">
+                <div class="products-track" id="productsTrack">
+                    
+                    <div class="product-card" data-cat="banh-kem" data-price="350000">
+                        <img src="images/banhkemdau.jpg" alt="Bánh Kem Dâu Tây">
+                        <h3>Bánh Kem Dâu Tây</h3>
+                        <p class="price">350.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="banh-mi" data-price="45000">
+                        <img src="images/sungbo.jpg" alt="Bánh Sừng Bò">
+                        <h3>Bánh Sừng Bò Tươi</h3>
+                        <p class="price">45.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="cupcake" data-price="25000">
+                        <img src="images/saculi.jpg" alt="Cupcake Socola">
+                        <h3>Cupcake Socola Oreo</h3>
+                        <p class="price">25.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="banh-mi" data-price="65000">
+                        <img src="images/phomai.jpg" alt="Bánh Mì Phô Mai">
+                        <h3>Bánh Mì Tỏi Phô Mai</h3>
+                        <p class="price">65.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="trang-mieng" data-price="30000">
+                        <img src="images/tart.jpg" alt="Bánh Tart Trứng">
+                        <h3>Bánh Tart Trứng Macau</h3>
+                        <p class="price">30.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="banh-mi" data-price="85000">
+                        <img src="images/hoa cúc.jpg" alt="Bánh Mì Hoa Cúc">
+                        <h3>Bánh Mì Hoa Cúc Pháp</h3>
+                        <p class="price">85.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="cupcake" data-price="15000">
+                        <img src="images/su kem.jpg" alt="Bánh Su Kem">
+                        <h3>Bánh Su Kem Vani</h3>
+                        <p class="price">15.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="trang-mieng" data-price="40000">
+                        <img src="images/macaron.jpg" alt="Bánh Macaron">
+                        <h3>Bánh Macaron Pháp</h3>
+                        <p class="price">40.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="banh-mi" data-price="120000">
+                        <img src="images/trứng muối.jpg" alt="Bông Lan Trứng Muối">
+                        <h3>Bông Lan Trứng Muối</h3>
+                        <p class="price">120.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="trang-mieng" data-price="55000">
+                        <img src="images/tiramisu.jpg" alt="Bánh Tiramisu">
+                        <h3>Bánh Tiramisu Ý</h3>
+                        <p class="price">55.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="trang-mieng" data-price="48000">
+                        <img src="images/chanh day.jpg" alt="Mousse Chanh Dây">
+                        <h3>Bánh Mousse Chanh Dây</h3>
+                        <p class="price">48.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+                    <div class="product-card" data-cat="banh-kem" data-price="290000">
+                        <img src="images/bap.jpg" alt="Bánh Bắp">
+                        <h3>Bánh Kem Bắp Non</h3>
+                        <p class="price">290.000đ</p>
+                        <button onclick="addToCart()">Mua ngay</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="pagination-container">
+                <button class="nav-slide-btn prev-btn" onclick="slidePage(-1)">◀ Trang trước</button>
+                <div class="page-indicators" id="pageIndicators">
+                    </div>
+                <button class="nav-slide-btn next-btn" onclick="slidePage(1)">Trang sau ▶</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+		<footer>
+        <div class="container footer-grid-main">
+            
+            <div class="footer-col">
+                <h3>VỀ CHÚNG TÔI</h3>
+                <p class="footer-about">Chào mừng bạn đến với Sindy Bakery - "ngôi nhà hương vị" dành cho những tâm hồn yêu bánh. Chúng tôi theo đuổi những chiếc bánh thơm ngon, cân bằng vị ngọt, tôn vinh nguyên liệu sạch bằng tinh thần sáng tạo và sự chỉn chu trong từng chi tiết nhỏ.</p>
+                
+                <h4>HÌNH THỨC THANH TOÁN</h4>
+                <div class="payment-methods">
+                    <span class="pay-icon">💵 Tiền mặt</span>
+                    <span class="pay-icon">🏦 Chuyển khoản</span>
+                    <span class="pay-icon">💳 Visa / Master</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>THÔNG TIN</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px; opacity: 0.8;">Công ty Cổ phần Sindy Bakery chuyên sản xuất và cung cấp các dòng bánh tươi và quà tặng cao cấp, hướng đến trải nghiệm vị giác tinh tế.</p>
+                
+                <ul class="footer-contact-list">
+                    <li>📍 123 Đường Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP.HCM</li>
+                    <li>⏰ 8h - 22h (Từ Thứ 2 đến Chủ Nhật)</li>
+                    <li>📞 1800 1057 (Miễn phí cuộc gọi)</li>
+                    <li>✉️ contact@sindybakery.com.vn</li>
+                </ul>
+
+                <h4>THEO DÕI CHÚNG TÔI</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-item">🔵 Facebook</a>
+                    <a href="#" class="social-item">🔴 Instagram</a>
+                    <a href="#" class="social-item">⚫ TikTok</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>CHÍNH SÁCH VÀ HƯỚNG DẪN</h3>
+                <ul class="footer-links-list">
+                    <li><a href="#">Chính sách Hỗ trợ Khách hàng</a></li>
+                    <li><a href="#">Chính sách Khách hàng thân thiết</a></li>
+                    <li><a href="#">Chính sách Bảo mật</a></li>
+                    <li><a href="#">Hướng dẫn về Sản phẩm</a></li>
+                    <li><a href="#">Hướng dẫn Đặt hàng & Thanh toán</a></li>
+                    <li><a href="#">Hướng dẫn Giao hàng</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-copyright">
+            <p>Bản quyền thuộc về <strong>Sindy Bakery</strong>.</p>
+        </div>
+    </footer>
+		
+        <p>&copy; Đào Thanh Thanh CD25TKDH</p>
+    </footer>
+
+    <script>
+        // Các biến điều khiển Slider
+        let currentPage = 1;
+        let itemsPerPage = 4; // Hiển thị 4 sản phẩm trên một trang
+        let filteredProducts = [];
+
+        // Chạy ngay khi tải xong trang
+        document.addEventListener("DOMContentLoaded", function() {
+            initFilterEvents();
+            filterProducts(); // Lần đầu tiên: Hiện tất cả sản phẩm trang 1
+        });
+
+        // Thiết lập sự kiện bấm cho cột Bộ lọc (Sidebar)
+        function initFilterEvents() {
+            // Bấm chọn danh mục bánh
+            const catLinks = document.querySelectorAll('.filter-category');
+            catLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    catLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    currentPage = 1; // Khởi động lại về trang 1 khi đổi bộ lọc
+                    filterProducts();
+                });
+            });
+
+            // Bấm chọn khoảng giá tiền
+            const priceRadios = document.querySelectorAll('input[name="price-filter"]');
+            priceRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    currentPage = 1;
+                    filterProducts();
+                });
+            });
+        }
+
+        // HÀM LỌC SẢN PHẨM TỰ ĐỘNG
+        function filterProducts() {
+            const activeCat = document.querySelector('.filter-category.active').getAttribute('data-category');
+            const activePriceOpt = document.querySelector('input[name="price-filter"]:checked').value;
+            const allCards = document.querySelectorAll('.product-card');
+            
+            filteredProducts = [];
+
+            allCards.forEach(card => {
+                const cat = card.getAttribute('data-cat');
+                const price = parseInt(card.getAttribute('data-price'));
+                
+                // 1. Kiểm tra danh mục
+                let matchCat = (activeCat === 'all' || cat === activeCat);
+                
+                // 2. Kiểm tra giá tiền
+                let matchPrice = false;
+                if (activePriceOpt === 'all') matchPrice = true;
+                else if (activePriceOpt === 'under-50' && price < 50000) matchPrice = true;
+                else if (activePriceOpt === '50-200' && price >= 50000 && price <= 200000) matchPrice = true;
+                else if (activePriceOpt === 'over-200' && price > 200000) matchPrice = true;
+
+                // Kết hợp cả 2 điều kiện lọc
+                if (matchCat && matchPrice) {
+                    card.style.display = 'flex'; // Giữ lại sản phẩm đạt yêu cầu
+                    filteredProducts.push(card);
+                } else {
+                    card.style.display = 'none'; // Ẩn các món không liên quan đi
+                }
+            });
+
+            updateSliderPosition();
+            buildPaginationIndicators();
+        }
+
+        // HÀM ĐIỀU KHIỂN HIỆU ỨNG TRƯỢT NGANG SẢN PHẨM
+        function updateSliderPosition() {
+            // Ẩn toàn bộ sản phẩm đã lọc trước
+            filteredProducts.forEach(prod => prod.classList.remove('visible'));
+            
+            // Tính toán vị trí bắt đầu và kết thúc của trang hiện tại
+            let startIdx = (currentPage - 1) * itemsPerPage;
+            let endIdx = startIdx + itemsPerPage;
+            
+            // Kích hoạt hiển thị cho các sản phẩm thuộc trang được chọn
+            for (let i = startIdx; i < endIdx; i++) {
+                if (filteredProducts[i]) {
+                    filteredProducts[i].classList.add('visible');
+                }
+            }
+        }
+
+        // TỰ ĐỘNG XÂY DỰNG CÁC NÚT SỐ CHUYỂN TRANG THEO SỐ LƯỢNG HÀNG THỰC TẾ
+        function buildPaginationIndicators() {
+            const indicatorsContainer = document.getElementById('pageIndicators');
+            indicatorsContainer.innerHTML = '';
+            
+            let totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            if (totalPages <= 1) totalPages = 1; // Mặc định luôn có ít nhất trang 1
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('span');
+                btn.className = `page-dot ${i === currentPage ? 'active' : ''}`;
+                btn.textContent = i;
+                btn.addEventListener('click', () => {
+                    currentPage = i;
+                    updateSliderPosition();
+                    buildPaginationIndicators();
+                });
+                indicatorsContainer.appendChild(btn);
+            }
+        }
+
+        // BẤM NÚT "TRANG TRƯỚC" / "TRANG SAU"
+        function slidePage(direction) {
+            let totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            if (totalPages <= 1) totalPages = 1;
+
+            currentPage += direction;
+
+            // Vòng lặp quay lại nếu vượt quá số trang giới hạn
+            if (currentPage < 1) currentPage = totalPages;
+            if (currentPage > totalPages) currentPage = 1;
+
+            updateSliderPosition();
+            buildPaginationIndicators();
+        }
+
+        // CÁC HÀM TIỆN ÍCH KHÁC (GIỮ NGUYÊN ĐỂ CHẠY HỆ THỐNG CHUNG)
+        // HÀM TÌM KIẾM THỰC TẾ - CHẠY KHI BẤM NÚT TÌM KIẾM
+function executeSearch() {
+    // 1. Lấy từ khóa khách gõ vào ô input, chuyển hết thành chữ thường để không phân biệt Hoa/Thường
+    const keyword = document.getElementById("search-input").value.toLowerCase().trim();
+    
+    // 2. Lấy tất cả các ô sản phẩm đang có trên trang
+    const allCards = document.querySelectorAll('.product-card');
+    
+    // Làm trống danh sách bộ lọc cũ để lưu danh sách tìm kiếm mới
+    filteredProducts = [];
+
+    // 3. Duyệt qua từng ô bánh để kiểm tra tên bánh
+    allCards.forEach(card => {
+        // Lấy tên bánh bên trong thẻ <h3>
+        const productName = card.querySelector('h3').textContent.toLowerCase();
+        
+        // Nếu tên bánh có chứa từ khóa khách tìm kiếm
+        if (productName.includes(keyword)) {
+            card.style.display = 'flex'; // Giữ lại ô bánh đó
+            filteredProducts.push(card); // Thêm vào danh sách hiển thị
+        } else {
+            card.style.display = 'none'; // Ẩn các bánh không liên quan đi
+        }
+    });
+
+    // 4. Reset lại số trang về Trang 1 và vẽ lại giao diện
+    currentPage = 1;
+    updateSliderPosition();
+    buildPaginationIndicators();
+}
+		// TỰ ĐỘNG TÌM KIẾM KHI KHÁCH NHẤN PHÍM ENTER TRÊN BÀN PHÍM
+document.getElementById("search-input").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault(); // Ngăn trang web bị load lại đột ngột
+        executeSearch();        // Kích hoạt hàm tìm kiếm luôn
+    }
+});
+        function openLogin(e) { e.preventDefault(); document.getElementById("loginModal").style.display = "flex"; }
+        function closeLogin() { document.getElementById("loginModal").style.display = "none"; }
+        function submitLogin() { alert("Đăng nhập thành công!"); closeLogin(); }
+        function viewCart(e) { e.preventDefault(); alert("Giỏ hàng của bạn!"); }
+       
+		// HÀM MỚI ĐÃ SỬA: Tự động đếm và cộng dồn số lượng bánh
+let cartCount = 0; // Khởi tạo số lượng giỏ hàng bằng 0
+
+function addToCart() {
+    cartCount++; // Mỗi lần bấm sẽ cộng thêm 1 sản phẩm
+    
+    // Tìm đến cái chữ Giỏ hàng trên Header và cập nhật lại số mới
+    document.getElementById("cart-total").textContent = "Giỏ hàng (" + cartCount + ")";
+    
+    // Hiện thông báo dễ thương cho khách hàng
+    alert("🍪 Tuyệt vời! Chiếc bánh ngon lành này đã được thêm vào giỏ hàng của bạn.");
+}
+    </script>
+</body>
+</html>
